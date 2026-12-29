@@ -7,7 +7,7 @@ CHECKPOINT_PATH = "checkpoints/best.pt"
 TOKENIZER_NAME = "TinyLlama/TinyLlama_v1.1"
 
 @torch.no_grad()
-def generate(model, tokenizer, prompt, max_new_tokens=150, temperature=0.7, top_k = 40, device="cpu"):
+def generate(model, tokenizer, prompt, max_new_tokens=150, temperature=0.3, top_k = 40, device="cpu"):
     model.eval()
     ids = tokenizer.encode(prompt, add_special_tokens=False)
     idx = torch.tensor([ids], dtype=torch.long, device=device)
@@ -47,8 +47,8 @@ def main():
         prompt = input("\nPrompt (or 'quit): ")
         if prompt.strip().lower() == "quit":
             break
-        print("\n--- Panther ---")
-        print(generate(model, tokenizer, prompt, device=device))
+        print("promt + \n--- Panther ---")
+        print(generate(model, tokenizer, prompt + "\n", device=device))
 
 if __name__ == "__main__":
     main()
